@@ -1,5 +1,3 @@
-# Data Types
-
 ## Introduction
 Data types play an integral role in how users interact with a particular database backend and is therefore an important aspect of any dialect’s design. Frankly, the SQLAlchemy Type API can get a little confusing at times so we’ll start by giving an informative overview of some of the API’s more prevalent aspects as they pertain to the practical usage of the Teradata dialect. The latter half of this page will then be dedicated to providing comprehensive documentation for the types supported by the dialect as well as examples of how those types should be used.
 
