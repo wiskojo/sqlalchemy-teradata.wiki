@@ -370,17 +370,17 @@ In the parameterized case, one can simply pass an instance of the type with the 
 Once again though, these ```ColumnElements```, while they are indeed a part of the ```sqlalchemy.schema``` package, by themselves still don't offer us much. To actually accomplish something meaningful, like creating a table for one, we will have to collect these columns into a ```Table``` object that is bounded to a metadata instance. We can then instruct that metadata to emit DDL to the backend to literally create our table(s) with a call to ```create_all()```. This can be done like so:
 
 	from sqlalchemy import create_engine, MetaData, Table, Column
-  import sqlalchemy_teradata as td
+	import sqlalchemy_teradata as td
 
-  td_engine = create_engine('teradata://usr:pwd@host')
+	td_engine = create_engine('teradata://usr:pwd@host')
 	metadata = MetaData(bind=td_engine)
 
-  table = Table('table_name', metadata,
-    Column('c1', td.INTEGER),
-    Column('c2', td.VARCHAR(length=10, charset='UNICODE'))
-  )
+	table = Table('table_name', metadata,
+		Column('c1', td.INTEGER),
+		Column('c2', td.VARCHAR(length=10, charset='UNICODE'))
+	)
 
- 	metadata.create_all()
+	metadata.create_all()
 
 When the ```create_all()``` statement is issued, SQLAlchemy will start to recursively traverse through the entire ```ClauseElement``` structure of each table bounded to the metadata instance and programmatically compile each into its corresponding DDL. When the traversal process visits a ```TypeEngine``` instance, the ```TypeCompiler``` becomes responsible for that particular atomic compilation. For the Teradata dialect, the responsibility of data type compilation belongs specifically to the ```TeradataTypeCompiler``` which is a subclass of the ```GenericTypeCompiler```. More generally, the dialect-specific ```TypeCompiler``` is responsible for compiling each type specified by a table schema, i.e. for generating the correct type and attribute SQL syntax for them. For the above example code, the following DDL would be emitted to the Teradata backend through ```td_engine```:
 
