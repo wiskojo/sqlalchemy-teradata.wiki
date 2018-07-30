@@ -357,13 +357,13 @@ In the context of database schemas, tables are defined by a list of columns that
 
 	Column(‘column_name’, sqlalchemy_teradata.INTEGER)
 
-  Column(‘column_name’, sqlalchemy_teradata.INTEGER())    # This is acceptable as well
+	Column(‘column_name’, sqlalchemy_teradata.INTEGER())    # This is acceptable as well
 
 In the parameterized case, one can simply pass an instance of the type with the specified attributes.
 
 	Column(‘column_name’, sqlalchemy_teradata.VARCHAR(length=10, charset='UNICODE'))
 
-  Column(‘column_name’, sqlalchemy_teradata.VARCHAR())    # Instantiate with default parameters
+	Column(‘column_name’, sqlalchemy_teradata.VARCHAR())    # Instantiate with default parameters
 
 Once again though, these ```ColumnElements```, while they are indeed a part of the ```sqlalchemy.schema``` package, by themselves still don't offer us much. To actually accomplish something meaningful, like creating a table for one, we will have to collect these columns into a ```Table``` object that is bounded to a metadata instance. We can then instruct that metadata to emit DDL to the backend to literally create our table(s) with a call to ```create_all()```. This can be done like so:
 
