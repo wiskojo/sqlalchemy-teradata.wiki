@@ -47,19 +47,23 @@ Note: you can also use the Python ```help()``` built-in function to obtain the d
 
 > The Teradata BIGINT SQL type. This type represents a signed, binary integer value from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807.
 
-<pre><i>class</i> sqlalchemy_teradata.<b>DECIMAL</b></pre>
+<pre><i>class</i> sqlalchemy_teradata.<b>DECIMAL</b>(<i>precision=None, scale=None</i>)</pre>
 
 > The Teradata DECIMAL SQL type. This type represents a decimal number of n digits, with m of those n digits to the right of the decimal point. Note that the NUMERIC type is an alias of DECIMAL.
-
-<pre><i>class</i> sqlalchemy_teradata.<b>FLOAT</b></pre>
-
-> The Teradata FLOAT SQL type. This type represent values in sign/magnitude form ranging from 2.226 x 10^-308 to 1.797 x 10^308. Note that the REAL and DOUBLE PRECISION types are aliases of FLOAT.
+>
+>> **precision** - The precision (the maximum number of digits that can be stored). The range is from 1 through 38.
+>>
+>> **scale** - The scale (the number of fractional digits). The range is from 0 through n. When values are not specified for n, m, then the default is DECIMAL(5, 0). When a value is not specified for m, then the default is DECIMAL(n, 0).
 
 <pre><i>class</i> sqlalchemy_teradata.<b>DATE</b></pre>
 
 > The Teradata DATE SQL type. This type identifies a field as a DATE value and simplifies handling and formatting of date variables.
 
 #### SQL Standard Types with Teradata-specific Arguments
+
+<pre><i>class</i> sqlalchemy_teradata.<b>FLOAT</b></pre>
+
+> The Teradata FLOAT SQL type. This type represent values in sign/magnitude form ranging from 2.226 x 10^-308 to 1.797 x 10^308. Note that the REAL and DOUBLE PRECISION types are aliases of FLOAT.
 
 <pre><i>class</i> sqlalchemy_teradata.types.<b>TIME</b>(<i>precision=6, timezone=false</i>)</pre>
 
