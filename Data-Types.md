@@ -392,3 +392,39 @@ When the ```create_all()``` statement is issued, SQLAlchemy will start to recurs
 	)
 
 Naturally, the generated SQL will then be promptly executed on the backend and a new table, exactly as we have specified, would be created.
+
+### Printing Types
+
+You can print out SQLAlchemy data types as you would any other Python object whose class defines a ```__str__``` method. That being said, SQLAlchemy has some honestly pretty strange idiosyncrasies when it comes to printing out data types so we will briefly go over some of those aspects to help avoid confusion.
+
+Normally, if you want to print out anything in Python, you would utilize the ubiquitous ```print()``` function. Likewise, printing out Python objects and SQLAlchemy data types can be accomplished by a call to ```print()``` as well which will consequently issue a call to the underlying ```__str__``` implementation of that object. SQLAlchemy data types, which we reiterate are instances of ```TypeEngine```, all inherit the same ```__str__``` method whose default behavior is to ```compile()``` the type. This means that the canonical string representation of a SQLAlchemy data type is that of its rendered textual SQL. For the most part this ```__str__``` specification is admissible, however, it becomes quite problematic for external dialect implementations. This is due to the fact that the types defined by such dialects cannot be compiled by SQLAlchemy's ```GenericTypeCompiler```. When ```str()``` is called on such types and the ```GenericTypeCompiler``` attempts to render them, an exception is thrown because the ```GenericTypeCompiler``` simply does not know how to compile these dialect-specific data types. To successfully compile them, their corresponding dialect-specific ```TypeCompiler``` must be used instead.
+
+That being said, there are a number of obvious workarounds for this. If you are in fact looking to (1) get a type's exact emitted SQL, you can explicitly call ```compile()``` on the type yourself. To do so on Teradata-specific data types, you must call compile with an instance of the Teradata dialect provided as an argument. This will indicate that the compilation should be handled by the ```TeradataTypeCompiler``` specifically:
+
+	sqlalchemy_teradata.NUMBER(precision=38, scale=10).compile(dialect=TeradataDialect())
+
+This corresponds to the following output:
+
+	NUMBER(38, 10)
+
+On the other hand, if you are looking to just (2) acquire the type's Python object representation, this can be done by a simple call to ```repr()``` instead of ```str()``` like so:
+
+	repr(sqlalchemy_teradata.NUMBER(precision=38, scale=10))
+
+This corresponds to the following output:
+
+	NUMBER(precision=38, scale=10)
+
+Now, due to the surprising difficulty that arises from ```print()``` normally just throwing an exception for dialect-specific types, the Teradata dialect explicitly overrides ```__str__``` for all its types to circumvent the erroneous outcome. So specifically for the Teradata data types, if you are looking to just (3) see what type name is emitted to the backend (without any of the attributes), then calling ```print()``` or ```str()``` on them directly is actually permissible and will do exactly just that:
+
+	str(sqlalchemy_teradata.NUMBER(precision=38, scale=10))
+
+Finally, this corresponds to the following output:
+
+	NUMBER
+
+To summarize, there are three distinct ways of printing out data types:
+
+1. ```str()``` or ```print()``` to get the type name.
+2. ```repr()``` to get the Python object representation of the type.
+3. ```compile()``` to get the rendered textual SQL of the type along with its attributes.
